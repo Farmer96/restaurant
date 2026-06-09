@@ -1,0 +1,285 @@
+[gd_scene load_steps=2 format=3 uid="uid://b0xk1m1n0bq7a"]
+
+[ext_resource type="Script" path="res://scripts/restaurant.gd" id="1_3q8w2"]
+
+[node name="Restaurant" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3q8w2")
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="MainVBox" type="VBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TopBar" type="PanelContainer" parent="RootMargin/MainVBox"]
+layout_mode = 2
+
+[node name="TopBarHBox" type="HBoxContainer" parent="RootMargin/MainVBox/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="DayLabel" type="Label" parent="RootMargin/MainVBox/TopBar/TopBarHBox"]
+layout_mode = 2
+text = "第 1 天"
+
+[node name="MoneyLabel" type="Label" parent="RootMargin/MainVBox/TopBar/TopBarHBox"]
+layout_mode = 2
+text = "金币：0"
+
+[node name="ReputationLabel" type="Label" parent="RootMargin/MainVBox/TopBar/TopBarHBox"]
+layout_mode = 2
+text = "声望：0"
+
+[node name="PhaseLabel" type="Label" parent="RootMargin/MainVBox/TopBar/TopBarHBox"]
+layout_mode = 2
+text = "状态：备货中"
+
+[node name="WaiterLabel" type="Label" parent="RootMargin/MainVBox/TopBar/TopBarHBox"]
+layout_mode = 2
+text = "服务员：自动传菜"
+
+[node name="DishLabel" type="Label" parent="RootMargin/MainVBox/TopBar/TopBarHBox"]
+layout_mode = 2
+text = "当前菜品：无"
+
+[node name="BodySplit" type="HBoxContainer" parent="RootMargin/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="CustomersPanel" type="PanelContainer" parent="RootMargin/MainVBox/BodySplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CustomersVBox" type="VBoxContainer" parent="RootMargin/MainVBox/BodySplit/CustomersPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CustomersTitle" type="Label" parent="RootMargin/MainVBox/BodySplit/CustomersPanel/CustomersVBox"]
+layout_mode = 2
+text = "顾客与订单"
+
+[node name="CustomerScroll" type="ScrollContainer" parent="RootMargin/MainVBox/BodySplit/CustomersPanel/CustomersVBox"]
+custom_minimum_size = Vector2(260, 320)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CustomerCards" type="VBoxContainer" parent="RootMargin/MainVBox/BodySplit/CustomersPanel/CustomersVBox/CustomerScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="CustomerDetail" type="RichTextLabel" parent="RootMargin/MainVBox/BodySplit/CustomersPanel/CustomersVBox"]
+custom_minimum_size = Vector2(260, 150)
+layout_mode = 2
+bbcode_enabled = false
+fit_content = true
+scroll_active = false
+text = "选中左侧顾客后查看详细订单。"
+
+[node name="CenterPanel" type="PanelContainer" parent="RootMargin/MainVBox/BodySplit"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="CenterVBox" type="VBoxContainer" parent="RootMargin/MainVBox/BodySplit/CenterPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CenterTitle" type="Label" parent="RootMargin/MainVBox/BodySplit/CenterPanel/CenterVBox"]
+layout_mode = 2
+text = "营业日志"
+
+[node name="StatusLog" type="RichTextLabel" parent="RootMargin/MainVBox/BodySplit/CenterPanel/CenterVBox"]
+custom_minimum_size = Vector2(360, 420)
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = false
+scroll_following = true
+
+[node name="ServeButton" type="Button" parent="RootMargin/MainVBox/BodySplit/CenterPanel/CenterVBox"]
+layout_mode = 2
+text = "给选中顾客上菜"
+
+[node name="RightPanel" type="PanelContainer" parent="RootMargin/MainVBox/BodySplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="RightVBox" type="VBoxContainer" parent="RootMargin/MainVBox/BodySplit/RightPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PrepHintLabel" type="Label" parent="RootMargin/MainVBox/BodySplit/RightPanel/RightVBox"]
+custom_minimum_size = Vector2(260, 60)
+layout_mode = 2
+autowrap_mode = 3
+text = "备货中：可以先采购食材，再到菜单页签决定今日上架菜。"
+
+[node name="WorkTabs" type="TabContainer" parent="RootMargin/MainVBox/BodySplit/RightPanel/RightVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="KitchenTab" type="VBoxContainer" parent="RootMargin/MainVBox/BodySplit/RightPanel/RightVBox/WorkTabs"]
+visible = true
+layout_mode = 2
+theme_override_constants/separation = 8
+metadata/_tab_index = 0
+
+[node name="InventoryLabel" type="Label" parent="RootMargin/MainVBox/BodySplit/RightPanel/RightVBox/WorkTabs/KitchenTab"]
+custom_minimum_size = Vector2(260, 130)
+layout_mode = 2
+vertical_alignment = 0
+text = "库存"
+
+[node name="RecipeHintLabel" type="Label" parent="RootMargin/MainVBox/BodySplit/RightPanel/RightVBox/WorkTabs/KitchenTab"]
+custom_minimum_size = Vector2(260, 180)
+layout_mode = 2
+text = "菜谱"
+
+[node name="RecipeButtons" type="VBoxContainer" parent="RootMargin/MainVBox/BodySplit/RightPanel/RightVBox/WorkTabs/KitchenTab"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="ShopTab" type="VBoxContainer" parent="RootMargin/MainVBox/BodySplit/RightPanel/RightVBox/WorkTabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+metadata/_tab_index = 1
+
+[node name="ShopInfoLabel" type="RichTextLabel" parent="RootMargin/MainVBox/BodySplit/RightPanel/RightVBox/WorkTabs/ShopTab"]
+custom_minimum_size = Vector2(260, 170)
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = false
+fit_content = false
+scroll_active = true
+text = "今日采购"
+
+[node name="ShopButtons" type="VBoxContainer" parent="RootMargin/MainVBox/BodySplit/RightPanel/RightVBox/WorkTabs/ShopTab"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="MenuTab" type="VBoxContainer" parent="RootMargin/MainVBox/BodySplit/RightPanel/RightVBox/WorkTabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+metadata/_tab_index = 2
+
+[node name="MenuInfoLabel" type="RichTextLabel" parent="RootMargin/MainVBox/BodySplit/RightPanel/RightVBox/WorkTabs/MenuTab"]
+custom_minimum_size = Vector2(260, 180)
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = false
+fit_content = false
+scroll_active = true
+text = "菜单信息"
+
+[node name="WaiterActionButton" type="Button" parent="RootMargin/MainVBox/BodySplit/RightPanel/RightVBox/WorkTabs/MenuTab"]
+layout_mode = 2
+text = "雇佣服务员"
+
+[node name="MenuButtons" type="VBoxContainer" parent="RootMargin/MainVBox/BodySplit/RightPanel/RightVBox/WorkTabs/MenuTab"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="FooterBar" type="HBoxContainer" parent="RootMargin/MainVBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="LoadButton" type="Button" parent="RootMargin/MainVBox/FooterBar"]
+layout_mode = 2
+text = "读档"
+
+[node name="NewGameButton" type="Button" parent="RootMargin/MainVBox/FooterBar"]
+layout_mode = 2
+text = "新游戏"
+
+[node name="ClearSaveButton" type="Button" parent="RootMargin/MainVBox/FooterBar"]
+layout_mode = 2
+text = "清空存档"
+
+[node name="StartDayButton" type="Button" parent="RootMargin/MainVBox/FooterBar"]
+layout_mode = 2
+text = "开始营业"
+
+[node name="EndDayButton" type="Button" parent="RootMargin/MainVBox/FooterBar"]
+layout_mode = 2
+text = "提前打烊"
+
+[node name="NextDayButton" type="Button" parent="RootMargin/MainVBox/FooterBar"]
+layout_mode = 2
+text = "进入下一天"
+
+[node name="SummaryOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Shade" type="ColorRect" parent="SummaryOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="SummaryPanel" type="PanelContainer" parent="SummaryOverlay"]
+custom_minimum_size = Vector2(520, 420)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -210.0
+offset_right = 260.0
+offset_bottom = 210.0
+
+[node name="SummaryVBox" type="VBoxContainer" parent="SummaryOverlay/SummaryPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SummaryTitle" type="Label" parent="SummaryOverlay/SummaryPanel/SummaryVBox"]
+layout_mode = 2
+text = "日结算"
+
+[node name="SummaryBody" type="RichTextLabel" parent="SummaryOverlay/SummaryPanel/SummaryVBox"]
+custom_minimum_size = Vector2(500, 320)
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = false
+scroll_following = true
+
+[node name="SummaryCloseButton" type="Button" parent="SummaryOverlay/SummaryPanel/SummaryVBox"]
+layout_mode = 2
+text = "关闭结算"

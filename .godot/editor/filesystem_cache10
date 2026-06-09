@@ -1,0 +1,8 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1780997508
+README.md::TextFile::-1::1780973496::0::1::::<><><>0<>0<><>::
+::res://scenes/::1780973465
+restaurant.tscn::PackedScene::4189276734625721784::1780995286::0::1::::<><><>0<>0<><>::res://scripts/restaurant.gd
+::res://scripts/::1780973794
+game_state.gd::GDScript::1180332884538636963::1780997373::0::1::::<>Node<><>0<>0<><>::
+restaurant.gd::GDScript::7359295004742904948::1780997411::0::1::::<>Control<><>0<>0<><>::
